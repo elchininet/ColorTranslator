@@ -275,6 +275,16 @@ export const rgbToHwb = (R: number, G: number, B: number, A: number = 1): HWBObj
 export const hwbToRgb = (H: number, W: number, B: number): RGBObject => {
     W /= 100;
     B /= 100;
+    const sum = W + B;
+    if (sum >= 1) {
+        // Without room for the hue, the color is a gray with the proportion of white
+        const gray = W / sum * BASE_255;
+        return {
+            R: gray,
+            G: gray,
+            B: gray
+        };
+    }
     const v = 1 - B;
     const c = v - W;
     const x = c * (1 - Math.abs((H / 60) % 2 - 1));

@@ -91,3 +91,25 @@ COLORS.forEach((item): void => {
     });
 
 });
+
+describe('HWB with a sum of whiteness and blackness of 100% or more', (): void => {
+
+    const options = { decimals: 0 };
+
+    it.each([
+        ['hwb(120 60% 40%)', 'rgb(153 153 153)'],
+        ['hwb(120 80% 40%)', 'rgb(170 170 170)'],
+        ['hwb(76 40% 80%)', 'rgb(85 85 85)'],
+        ['hwb(300 100% 100%)', 'rgb(128 128 128)'],
+        ['hwb(0 0% 100%)', 'rgb(0 0 0)']
+    ])('%s is the gray %s', (hwb: string, rgb: string): void => {
+        expect(ColorTranslator.toRGB(hwb, options)).toBe(rgb);
+    });
+
+    it('The alpha channel is preserved', (): void => {
+        const gray = { R: 170, G: 170, B: 170, A: 0.5 };
+        expect(ColorTranslator.toRGBAObject('hwb(120 80% 40% / 0.5)', { decimals: 2 })).toEqual(gray);
+        expect(ColorTranslator.toRGBAObject({ H: 120, W: 80, B: 40, A: 0.5 }, { decimals: 2 })).toEqual(gray);
+    });
+
+});
