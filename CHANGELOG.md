@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Fix `HWB` colors with a sum of whiteness and blackness greater than `100%`
+
 ## [6.1.3] - 2026-11-22
 
 - Fix CommonJS imports
